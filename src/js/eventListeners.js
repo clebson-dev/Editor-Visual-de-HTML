@@ -1,5 +1,3 @@
-// src/js/eventListeners.js
-
 import * as DOM from './domElements.js';
 import * as State from './state.js';
 import { getEditorValue } from './editor.js';
@@ -62,11 +60,9 @@ export function initializeEventListeners() {
         });
     });
 
-    // ▼▼▼ ESTE É O ÚNICO BLOCO QUE FOI ALTERADO ▼▼▼
     DOM.previewBtn.addEventListener('click', () => {
         const code = getEditorValue();
         
-        // Removemos o script do Tailwind daqui para usar o estilo padrão do navegador
         const iframeContent = `
             <!DOCTYPE html>
             <html lang="pt-BR">
