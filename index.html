@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construtor Visual de HTML</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/palette.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-hidden">
+    <div class="flex flex-col h-screen">
+        <header class="bg-white shadow-sm p-4 z-10 flex-shrink-0">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-xl font-bold text-slate-700">Construtor Visual de HTML</h1>
+                <div class="flex items-center gap-4">
+                    <button id="preview-btn" class="bg-indigo-600 text-white font-semibold px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors text-sm">
+                        Pré-visualizar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex-grow grid grid-cols-1 md:grid-cols-12 gap-4 p-4 min-h-0">
+            
+            <!-- Left Panel: Code Editor -->
+            <div class="md:col-span-4 lg:col-span-3 flex flex-col bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex-shrink-0">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="font-semibold">Código HTML</h2>
+                            <p class="text-xs text-slate-500">Edite o código e veja a mágica.</p>
+                        </div>
+                        <button id="copy-code-btn" class="p-2 rounded-md hover:bg-slate-100 transition-colors" title="Copiar código">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="monaco-editor-container" class="flex-grow min-h-0"></div>
+            </div>
+
+            <!-- Center Panel -->
+            <div class="md:col-span-8 lg:col-span-6 flex flex-col bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex-shrink-0">
+                    <h2 class="font-semibold">Canvas Visual</h2>
+                    <p class="text-xs text-slate-500">Arraste os blocos aqui para montar sua estrutura.</p>
+                </div>
+                <div id="canvas" class="flex-grow p-4 bg-slate-100/50 overflow-auto"></div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="md:col-span-12 lg:col-span-3 flex flex-col bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex-shrink-0">
+                    <h2 class="font-semibold">Blocos de Tags</h2>
+                    <p class="text-xs text-slate-500">Arraste uma tag para o canvas.</p>
+                </div>
+                <div id="palette" class="flex-grow p-4">
+                    <div>
+                        <div class="category-title">Básico</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-sky-100 text-sky-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="div">div</div>
+                            <div class="palette-block flex-1 bg-rose-100 text-rose-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="span">span</div>
+                            <div class="palette-block flex-1 bg-amber-100 text-amber-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="p">p</div>
+                            <div class="palette-block flex-1 bg-sky-100 text-sky-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="a">a</div>
+                            <div class="palette-block flex-1 bg-gray-100 text-gray-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="br">br</div>
+                            <div class="palette-block flex-1 bg-gray-100 text-gray-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="hr">hr</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="category-title">Títulos</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-indigo-100 text-indigo-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="h1">h1</div>
+                            <div class="palette-block flex-1 bg-indigo-100 text-indigo-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="h2">h2</div>
+                            <div class="palette-block flex-1 bg-indigo-100 text-indigo-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="h3">h3</div>
+                            <div class="palette-block flex-1 bg-indigo-100 text-indigo-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="h4">h4</div>
+                            <div class="palette-block flex-1 bg-indigo-100 text-indigo-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="h5">h5</div>
+                            <div class="palette-block flex-1 bg-indigo-100 text-indigo-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="h6">h6</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="category-title">Formatação de Texto</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-orange-100 text-orange-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="strong">strong</div>
+                            <div class="palette-block flex-1 bg-orange-100 text-orange-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="em">em</div>
+                            <div class="palette-block flex-1 bg-orange-100 text-orange-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="b">b</div>
+                            <div class="palette-block flex-1 bg-orange-100 text-orange-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="i">i</div>
+                            <div class="palette-block flex-1 bg-orange-100 text-orange-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="u">u</div>
+                            <div class="palette-block flex-1 bg-gray-100 text-gray-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="code">code</div>
+                            <div class="palette-block flex-1 bg-gray-100 text-gray-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="pre">pre</div>
+                            <div class="palette-block flex-1 bg-yellow-100 text-yellow-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="blockquote">blockquote</div>
+                            <div class="palette-block flex-1 bg-yellow-100 text-yellow-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="q">q</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="category-title">Semânticas</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-slate-100 text-slate-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="header">header</div>
+                            <div class="palette-block flex-1 bg-slate-100 text-slate-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="footer">footer</div>
+                            <div class="palette-block flex-1 bg-blue-100 text-blue-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="nav">nav</div>
+                            <div class="palette-block flex-1 bg-lime-100 text-lime-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="main">main</div>
+                            <div class="palette-block flex-1 bg-orange-100 text-orange-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="article">article</div>
+                            <div class="palette-block flex-1 bg-yellow-100 text-yellow-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="aside">aside</div>
+                            <div class="palette-block flex-1 bg-fuchsia-100 text-fuchsia-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="section">section</div>
+                            <div class="palette-block flex-1 bg-fuchsia-100 text-fuchsia-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="details">details</div>
+                            <div class="palette-block flex-1 bg-fuchsia-100 text-fuchsia-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="summary">summary</div>
+                            <div class="palette-block flex-1 bg-amber-100 text-amber-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="figure">figure</div>
+                            <div class="palette-block flex-1 bg-amber-100 text-amber-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="figcaption">figcaption</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="category-title">Mídia</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-red-100 text-red-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="img">img</div>
+                            <div class="palette-block flex-1 bg-red-100 text-red-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="video">video</div>
+                            <div class="palette-block flex-1 bg-red-100 text-red-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="audio">audio</div>
+                            <div class="palette-block flex-1 bg-red-100 text-red-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="source">source</div>
+                            <div class="palette-block flex-1 bg-blue-100 text-blue-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="iframe">iframe</div>
+                            <div class="palette-block flex-1 bg-purple-100 text-purple-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="canvas">canvas</div>
+                            <div class="palette-block flex-1 bg-purple-100 text-purple-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="svg">svg</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="category-title">Listas</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-purple-100 text-purple-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="ul">ul</div>
+                            <div class="palette-block flex-1 bg-purple-100 text-purple-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="ol">ol</div>
+                            <div class="palette-block flex-1 bg-pink-100 text-pink-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="li">li</div>
+                            <div class="palette-block flex-1 bg-purple-100 text-purple-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="dl">dl</div>
+                            <div class="palette-block flex-1 bg-pink-100 text-pink-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="dt">dt</div>
+                            <div class="palette-block flex-1 bg-pink-100 text-pink-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="dd">dd</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="category-title">Formulários</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="form">form</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="label">label</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="input">input</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="textarea">textarea</div>
+                            <div class="palette-block flex-1 bg-teal-100 text-teal-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="button">button</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="select">select</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="option">option</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="fieldset">fieldset</div>
+                            <div class="palette-block flex-1 bg-green-100 text-green-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="legend">legend</div>
+                            <div class="palette-block flex-1 bg-teal-100 text-teal-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="datalist">datalist</div>
+                            <div class="palette-block flex-1 bg-teal-100 text-teal-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="progress">progress</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="category-title">Tabelas</div>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="table">table</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="caption">caption</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="thead">thead</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="tbody">tbody</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="tfoot">tfoot</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="tr">tr</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="th">th</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="td">td</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="colgroup">colgroup</div>
+                            <div class="palette-block flex-1 bg-cyan-100 text-cyan-800 p-2 rounded-md text-center font-medium text-sm" draggable="true" data-tag="col">col</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div class="bg-white rounded-lg shadow-2xl w-full h-full flex flex-col max-w-6xl">
+            <div class="p-3 border-b flex justify-between items-center flex-shrink-0">
+                <h3 class="font-semibold text-slate-700">Pré-visualização</h3>
+                <button id="close-preview-btn" class="p-2 rounded-full hover:bg-slate-200 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-grow bg-slate-50 overflow-hidden">
+                <iframe id="preview-iframe" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts para carregar o Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.min.js"></script>
+    
+    <!-- Script principal -->
+    <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
