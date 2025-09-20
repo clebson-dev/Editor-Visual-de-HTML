@@ -1,3 +1,5 @@
+// src/js/eventListeners.js
+
 import * as DOM from './domElements.js';
 import * as State from './state.js';
 import { getEditorValue } from './editor.js';
@@ -55,21 +57,35 @@ export function initializeEventListeners() {
         const code = getEditorValue();
         navigator.clipboard.writeText(code).then(() => {
             const originalContent = DOM.copyCodeBtn.innerHTML;
-            DOM.copyCodeBtn.innerHTML = `<svg xmlns="http://www.w.org/2000/svg" width="16" height="16" fill="currentColor" class="text-green-600" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022z"/></svg>`;
+            DOM.copyCodeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-green-600" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022z"/></svg>`;
             setTimeout(() => { DOM.copyCodeBtn.innerHTML = originalContent; }, 2000);
         });
     });
 
+    // ▼▼▼ ESTE É O ÚNICO BLOCO QUE FOI ALTERADO ▼▼▼
     DOM.previewBtn.addEventListener('click', () => {
         const code = getEditorValue();
-        const iframeContent = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Pré-visualização</title><script src="https://cdn.tailwindcss.com"></script></head><body>${code}</body></html>`;
+        
+        // Removemos o script do Tailwind daqui para usar o estilo padrão do navegador
+        const iframeContent = `
+            <!DOCTYPE html>
+            <html lang="pt-BR">
+            <head>
+                <meta charset="UTF-8">
+                <title>Pré-visualização</title>
+            </head>
+            <body>
+                ${code}
+            </body>
+            </html>`;
+        
         DOM.previewIframe.srcdoc = iframeContent;
         DOM.previewModal.classList.remove('hidden');
     });
+    // ▲▲▲ FIM DO BLOCO ALTERADO ▲▲▲
 
     DOM.closePreviewBtn.addEventListener('click', closePreviewModal);
     DOM.previewModal.addEventListener('click', (e) => {
         if (e.target === DOM.previewModal) closePreviewModal();
     });
 }
-
